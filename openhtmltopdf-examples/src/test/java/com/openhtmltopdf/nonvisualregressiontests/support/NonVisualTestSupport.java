@@ -1,5 +1,11 @@
 package com.openhtmltopdf.nonvisualregressiontests.support;
 
+import com.openhtmltopdf.nonvisualregressiontests.NonVisualRegressionTest;
+import com.openhtmltopdf.pdfboxout.PdfRendererBuilder;
+import com.openhtmltopdf.util.OpenUtil;
+import com.openhtmltopdf.visualtest.VisualTester.BuilderConfig;
+import org.apache.pdfbox.pdmodel.PDDocument;
+
 import java.io.ByteArrayOutputStream;
 import java.io.Closeable;
 import java.io.File;
@@ -7,13 +13,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-
-import org.apache.pdfbox.pdmodel.PDDocument;
-
-import com.openhtmltopdf.nonvisualregressiontests.NonVisualRegressionTest;
-import com.openhtmltopdf.pdfboxout.PdfRendererBuilder;
-import com.openhtmltopdf.util.OpenUtil;
-import com.openhtmltopdf.visualtest.VisualTester.BuilderConfig;
 
 public class NonVisualTestSupport {
     public static class TestDocument implements Closeable {
@@ -44,6 +43,11 @@ public class NonVisualTestSupport {
     public NonVisualTestSupport(String baseResourcePath, String outFilePath) {
         this.baseResPath = baseResourcePath;
         this.outPath = outFilePath;
+        try {
+            Files.createDirectories(Paths.get(outFilePath));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     private void render(
